@@ -21,6 +21,6 @@ Capturing for posterity a collection of common PayPal errors and how to detect t
     ]
 ```
 
-- Getting `PERMISSION_DENIED` when trying to retrieve transaction status, need to enable "Payment Review" in the PayPal account settings:
-![image](https://github.com/lat9/paypalr/assets/2685585/b0f6f6ab-b4a0-415f-b6bf-976b0f7cdf25)
+- Getting `PERMISSION_DENIED` when trying to retrieve transaction status, need to enable "Transaction search" in the PayPal API settings:
+![image](https://github.com/lat9/paypalr/assets/2685585/76939edb-51b1-47ea-a5f6-cc77b10ae324)
 
