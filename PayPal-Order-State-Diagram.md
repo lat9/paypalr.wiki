@@ -53,6 +53,21 @@ sequenceDiagram
     John -->>- Alice: Yeah! See you there.
 ```
 
+```mermaid
+sequenceDiagram
+    participant paypalr
+    participant PayPal
+    participant webhook
+
+    rect rgb(191, 223, 255)
+    paypalr->>+PayPal: createOrder request
+    PayPal-->>-paypalr: createOrder response
+    paypalr->>+PayPal: confirmPaymentChoice request
+    PayPal-->>-webhook: return_url = 'return'
+    webhook-->>+paypalr: Customer has chosen payment method
+    end
+```
+
 ## Another State Diagram
 ```mermaid
 stateDiagram
@@ -65,4 +80,18 @@ stateDiagram
       a --> b
     }
     B --> D
+```
+
+## Order Placed with PayPal Wallet
+```mermaid
+stateDiagram
+    direction LR
+    [*] --> payment
+    payment --> selection
+    selection --> confirmation
+    state confirmation {
+      pre_confirmation_check --> createOrder
+      createOrder --> pre_confirmation_check
+      pre_confirmation_check --> confirmPaymentChoice
+    }
 ```
