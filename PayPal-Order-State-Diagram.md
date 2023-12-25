@@ -50,7 +50,7 @@ sequenceDiagram
     activate webhook
     webhook-->>-paypalr: Customer has chosen payment method
     end
-    rect rgb(143, 188, 143)
+    rect rgb(152, 251, 152)
     Note over paypalr,PayPal: Zen Cart Checkout, Process Phase
     paypalr->>+PayPal: authorizeOrder/captureOrder request
     PayPal-->>-paypalr: authorizeOrder/captureOrder response
