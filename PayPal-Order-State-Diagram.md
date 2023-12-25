@@ -33,26 +33,8 @@ stateDiagram-v2
   AUTHORIZED --> PARTIAL_CAPTURE: Not Final Capture
  ```
 
-Another starting point, from the same mermaid docs:
-## [Sequence Diagram](https://mermaid-js.github.io/mermaid/#/sequenceDiagram)
-```mermaid
-sequenceDiagram
-    participant Alice
-    participant John
 
-    rect rgb(191, 223, 255)
-    note right of Alice: Alice calls John.
-    Alice->>+John: Hello John, how are you?
-    rect rgb(200, 150, 255)
-    Alice->>+John: John, can you hear me?
-    John-->>-Alice: Hi Alice, I can hear you!
-    end
-    John-->>-Alice: I feel great!
-    end
-    Alice ->>+ John: Did you want to go to the game tonight?
-    John -->>- Alice: Yeah! See you there.
-```
-
+## PayPal Wallet Flow
 ```mermaid
 sequenceDiagram
     participant paypalr
@@ -60,11 +42,18 @@ sequenceDiagram
     participant webhook
 
     rect rgb(191, 223, 255)
+    Note over paypalr,PayPal: Zen Cart Checkout, Confirmation Phase
     paypalr->>+PayPal: createOrder request
     PayPal-->>-paypalr: createOrder response
     paypalr->>+PayPal: confirmPaymentChoice request
     PayPal-->>-webhook: return_url = 'return'
-    webhook-->>+paypalr: Customer has chosen payment method
+    activate webhook
+    webhook-->>-paypalr: Customer has chosen payment method
+    end
+    rect rgb(143, 188, 143)
+    Note over paypalr,PayPal: Zen Cart Checkout, Process Phase
+    paypalr->>+PayPal: authorizeOrder/captureOrder request
+    PayPal-->>-paypalr: authorizeOrder/captureOrder response
     end
 ```
 
