@@ -16,8 +16,8 @@ sequenceDiagram
     end
     rect rgb(152, 251, 152)
     Note over paypalr,PayPal: Zen Cart Checkout, Process Phase
-    paypalr->>+PayPal: authorizeOrder/captureOrder request
-    PayPal-->>-paypalr: authorizeOrder/captureOrder response
+    paypalr->>+PayPal: captureOrAuthorizeOrder request
+    PayPal-->>-paypalr: captureOrAuthorizeOrder response
     end
 ```
 
@@ -63,7 +63,7 @@ sequenceDiagram
     deactivate 3DS
     activate webhook
     webhook-->>-paypalr: Successful 3DS response
-    paypalr->>+PayPal: authorizeOrder/captureOrder request
-    PayPal-->>-paypalr: authorizeOrder/captureOrder response
+    paypalr->>+PayPal: captureOrAuthorizeOrder request
+    PayPal-->>-paypalr: captureOrAuthorizeOrder response
     end
 ```
