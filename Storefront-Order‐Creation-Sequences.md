@@ -9,6 +9,7 @@ sequenceDiagram
     Note over paypalr,PayPal: Zen Cart Checkout, Confirmation Phase
     paypalr->>+PayPal: createOrder(paypal) request
     PayPal-->>-paypalr: createOrder(paypal) response
+    Note over PayPal: Uses PAY_NOW instead of CONTINUE<br>if using OPC and not<br>in the list of payment<br>modules requiring confirmation
     paypalr->>+PayPal: confirmPaymentChoice request
     PayPal-->>-webhook: return_url = 'return'
     activate webhook
