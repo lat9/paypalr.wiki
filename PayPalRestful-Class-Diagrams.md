@@ -27,6 +27,8 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
 ```mermaid
  classDiagram
       `Common\ErrorInfo` <|-- `Api\PayPalRestfulApi`
+      `Common\Helpers` o-- `Api\PayPalRestfulApi`
+      `Common\Logger` o-- `Api\PayPalRestfulApi`
       class `Api\PayPalRestfulApi` {
           #`Common\Logger` log
           #TokenCache tokenCache
