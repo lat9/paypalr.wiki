@@ -26,20 +26,56 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
 
 ```mermaid
  classDiagram
-      class ErrorInfo {
+      `Common\ErrorInfo` <|-- `Api\PayPalRestfulApi`
+      class `Api\PayPalRestfulApi` {
+          #`Common\Logger` log
+          #TokenCache tokenCache
+          #string endpoint
+          -string clientId
+          -string clientSecret
+          #ch
+          #array curlOptions
+          #string paypalRequestId
+          #string paypalMockResponse
+          #bool keepTxnLinks
+          +close(): void
+          +setMockResponse(): void
+          +setKeepTxnLinks(): void
+          +createOrder(): bool|array
+          +getOrderStatus(): bool|array
+          +confirmPaymentSource(): bool|array
+          +captureOrder(): bool|array
+          +authorizeOrder(): bool|array
+          +capturePayment(): bool|array
+          +reauthorizePayment(): bool|array
+          +voidPayment(): bool|array
+          +refundCaptureFull(): bool|array
+          +refundCapturePartial(): bool|array
+          #refundCapture(): bool|array
+          +validatePayPalCredentials(): bool
+          #getOAuth2Token(): string
+          #setAuthorizationHeader(): string
+          #curlPost(): bool|array
+          #curlGet(): bool|array
+          #curlPatch(): bool|array
+          #issueRequest(): bool|array
+          #handleCurlError(): void
+          #handleResponse(): bool|array
+      }
+      class `Common\ErrorInfo` {
           #array errorInfo
           +getErrorInfo(): array
           +copyErrorInfo(): void
           #setErrorInfo(): void
           #resetErrorInfo(): void
        }
-      class Helpers {
+      class `Common\Helpers` {
           +arrayDiffRecursive(): array$
           +convertPayPalDate2Db(): string$
           +getDaysTo(): string$
           +getDaysFrom(): string$
       }
-      class Logger {
+      class `Common\Logger` {
           #bool debug$
           #string debugLogFile$
           +enableDebug(): void
