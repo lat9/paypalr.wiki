@@ -2,11 +2,18 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
 
 ```mermaid
  classDiagram
-      `Common\ErrorInfo` <|-- `Api\PayPalRestfulApi`
       `Common\Helpers` o-- `Api\PayPalRestfulApi`
-      `Common\Logger` o-- `Api\PayPalRestfulApi`
       `Token\TokenCache` o-- `Api\PayPalRestfulApi`
-      `Common\Logger` o-- `Token\TokenCache`
+      `Common\Logger` *-- `Token\TokenCache`
+      `Common\Logger` *-- `Api\PayPalRestfulApi`
+      `Common\ErrorInfo` <|-- `Api\PayPalRestfulApi`
+      `Api\Data\CountryCodes` o-- `Zc2Pp\Address`
+      `Common\Logger` *-- `Zc2Pp\Amount`
+      `Common\Logger` *-- `Zc2Pp\ConfirmPayPalPaymentChoiceRequest`
+      `Common\ErrorInfo` <|-- `Zc2Pp\CreatePayPalOrderRequest`
+      `Common\Logger` *-- `Zc2Pp\CreatePayPalOrderRequest`
+      `Zc2Pp\Amount` *-- `Zc2Pp\CreatePayPalOrderRequest`
+      `Zc2Pp\Address` *-- `Zc2Pp\CreatePayPalOrderRequest`
       class `Api\PayPalRestfulApi` {
           #`Common\Logger` log
           #TokenCache tokenCache
@@ -42,6 +49,16 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #handleCurlError(): void
           #handleResponse(): bool|array
       }
+      class `Api\Data\CountryCodes` {
+          #array countryCodes$
+          +convertCountryCode(): string$
+      }
+      class `Common\Helpers` {
+          +arrayDiffRecursive(): array$
+          +convertPayPalDate2Db(): string$
+          +getDaysTo(): string$
+          +getDaysFrom(): string$
+      }
       class `Common\ErrorInfo` {
           #array errorInfo
           +getErrorInfo(): array
@@ -49,12 +66,6 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #setErrorInfo(): void
           #resetErrorInfo(): void
        }
-      class `Common\Helpers` {
-          +arrayDiffRecursive(): array$
-          +convertPayPalDate2Db(): string$
-          +getDaysTo(): string$
-          +getDaysFrom(): string$
-      }
       class `Common\Logger` {
           #bool debug$
           #string debugLogFile$
@@ -71,5 +82,50 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           +get(): string
           +save(): void
           +clear(): void
+      }
+      class `Zc2Pp\Address` {
+          +get(): array$
+      }
+      class `Zc2Pp\Amount` {
+          #array amount
+          #array defaultCurrencyCode$
+          #array supportedCurrencyCodes$
+          #Logger log
+          +getSupportedCurrencyCodes(): array
+          +get(): array
+          +getCurrencyDecimals(): int
+          +setDefaultCurrency(): void
+          +getDefaultCurrency(): array
+          +getDefaultCurrencyCode(): string
+          +getValueFromFloat(): string
+          +getValueFromString(): string
+          +setValue(): array
+      }
+      class `Zc2Pp\ConfirmPayPalPaymentChoiceRequest` {
+          #array request
+          +get(): array
+      }
+      class `Zc2Pp\CreatePayPalOrderRequest` {
+          #Logger log
+          #Amount amount
+          #string paypalCurrencyCode
+          #array request
+          #array itemBreakdown
+          #float overallDiscount
+          #validateOrderAmount(): void
+          +get(): array
+          +getBreakdownMismatch(): array
+          #getItems(): array
+          #getOrderAmountAndBreakdown(): array
+          #calculateHandling(): float
+          #calculateInsurance(): float
+          #calculateDiscount(): float
+          #calculateOrderElementValue(): float
+          #setRateConvertedValue(): array
+          #getRateConvertedValue(): string
+          #getShippingAddressInfo(): array
+          #countItems(): int
+          #buildCardPaymentSource(): array
+          #buildLevel2Level3Data(): array
       }
 ```
