@@ -24,6 +24,21 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
       `Api\PayPalRestfulApi` o-- `Admin\AdminMain`
       `Admin\GetPayPalOrderTransactions` *-- `Admin\AdminMain`
       `Admin\Formatters\MainDisplay` *-- `Admin\AdminMain`
+      `Common\Helpers` o-- `Admin\DoAuthorize`
+      `Api\PayPalRestfulApi` o-- `Admin\DoAuthorize`
+      `Zc2Pp\Amount` *-- `Admin\DoAuthorize`
+      `Admin\GetPayPalOrderTransactions` *-- `Admin\DoAuthorize`
+      `Common\Helpers` o-- `Admin\DoCapture`
+      `Api\PayPalRestfulApi` o-- `Admin\DoCapture`
+      `Zc2Pp\Amount` *-- `Admin\DoCapture`
+      `Admin\GetPayPalOrderTransactions` *-- `Admin\DoCapture`
+      `Common\Helpers` o-- `Admin\DoRefund`
+      `Api\PayPalRestfulApi` o-- `Admin\DoRefund`
+      `Zc2Pp\Amount` *-- `Admin\DoRefund`
+      `Admin\GetPayPalOrderTransactions` *-- `Admin\DoRefund`
+      `Common\Helpers` o-- `Admin\DoVoid`
+      `Api\PayPalRestfulApi` o-- `Admin\DoVoid`
+      `Admin\GetPayPalOrderTransactions` *-- `Admin\DoVoid`
       class `Api\PayPalRestfulApi` {
           #Logger log
           #TokenCache tokenCache
@@ -207,5 +222,13 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #PayPalRestFulApi ppr
           #string adminNotifications
           +get(): string
+      }
+      class `Admin\DoAuthorize` {
+      }
+      class `Admin\DoCapture` {
+      }
+      class `Admin\DoRefund` {
+      }
+      class `Admin\DoVoid` {
       }
 ```
