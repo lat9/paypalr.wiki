@@ -14,8 +14,9 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
       `Common\Logger` *-- `Zc2Pp\CreatePayPalOrderRequest`
       `Zc2Pp\Amount` *-- `Zc2Pp\CreatePayPalOrderRequest`
       `Zc2Pp\Address` *-- `Zc2Pp\CreatePayPalOrderRequest`
+      `Zc2Pp\Name` *-- `Zc2Pp\CreatePayPalOrderRequest`
       class `Api\PayPalRestfulApi` {
-          #`Common\Logger` log
+          #Logger log
           #TokenCache tokenCache
           #string endpoint
           -string clientId
@@ -127,5 +128,8 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #countItems(): int
           #buildCardPaymentSource(): array
           #buildLevel2Level3Data(): array
+      }
+      class `Zc2Pp\Name` {
+          +get(): array$
       }
 ```
