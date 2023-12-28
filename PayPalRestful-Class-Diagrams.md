@@ -15,6 +15,10 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
       `Zc2Pp\Amount` *-- `Zc2Pp\CreatePayPalOrderRequest`
       `Zc2Pp\Address` *-- `Zc2Pp\CreatePayPalOrderRequest`
       `Zc2Pp\Name` *-- `Zc2Pp\CreatePayPalOrderRequest`
+      `Admin\Formatters\Messages` *-- `Admin\GetPayPalOrderTransactions`
+      `Common\Logger` *-- `Admin\GetPayPalOrderTransactions`
+      `Common\Helpers` o-- `Admin\GetPayPalOrderTransactions`
+      `Api\PayPalRestfulApi` o-- `Admin\GetPayPalOrderTransactions`
       class `Api\PayPalRestfulApi` {
           #Logger log
           #TokenCache tokenCache
@@ -131,5 +135,35 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
       }
       class `Zc2Pp\Name` {
           +get(): array$
+      }
+      class `Admin\Formatters\Messages` {
+          +output(): string
+      }
+      class `Admin\GetPayPalOrderTransactions` {
+          #Logger log
+          #string moduleName
+          #string moduleVersion
+          #int oID
+          #PayPalRestful ppr
+          #array databaseTxns
+          #Messages messages
+          #string paymentType
+          #array paypalTransactions
+          +getDatabaseTxns(): array
+          +getInvoiceId(): string
+          +syncPayPalTxns(): void
+          +getMessages(): string
+          #getPayPalDatabaseTransactionsForOrder(): void
+          #getPayPalUpdates(): void
+          #updateAuthorizations(): void
+          #updateCaptures(): void
+          #updateRefunds(): void
+          #transactionExists(): bool
+          #getParentTxnStatus(): array
+          +addDbTransaction(): string
+          #getParentTxnFromResponse(): string
+          +updateParentTxnDateAndStatus(): void
+          #getPaymentInfo(): array
+          +updateMainTransaction(): void
       }
 ```
