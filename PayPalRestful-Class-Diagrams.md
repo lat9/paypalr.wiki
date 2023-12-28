@@ -2,33 +2,11 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
 
 ```mermaid
  classDiagram
-      Animal <|-- Duck
-      Animal <|-- Fish
-      Animal <|-- Zebra
-      Animal : +int age
-      Animal : +String gender
-      Animal: +isMammal()
-      Animal: +mate()
-      class Duck {
-          +String beakColor
-          +swim()
-          +quack()
-       }
-      class Fish {
-          -int sizeInFeet
-          -canEat()
-      }
-      class Zebra{
-          +bool is_wild
-          +run()
-      }    
-```
-
-```mermaid
- classDiagram
       `Common\ErrorInfo` <|-- `Api\PayPalRestfulApi`
       `Common\Helpers` o-- `Api\PayPalRestfulApi`
       `Common\Logger` o-- `Api\PayPalRestfulApi`
+      `Token\TokenCache` o-- `Api\PayPalRestfulApi`
+      `Common\Logger` o-- `Token\TokenCache`
       class `Api\PayPalRestfulApi` {
           #`Common\Logger` log
           #TokenCache tokenCache
@@ -84,5 +62,14 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           +disableDebug(): void
           +logJSON(): string$
           +write(): void
+      }
+      class `Token\TokenCache` {
+          -string encryptionAlgorithm
+          -int encryptionAlgoIvLen
+          -string clientSecret
+          #setEncryptionAlgorithm(): string
+          +get(): string
+          +save(): void
+          +clear(): void
       }
 ```
