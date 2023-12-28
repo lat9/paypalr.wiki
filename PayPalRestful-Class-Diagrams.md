@@ -2,6 +2,9 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
 
 ```mermaid
  classDiagram
+      `Api\PayPalRestfulApi` o-- `Admin\DoVoid`
+      `Admin\GetPayPalOrderTransactions` *-- `Admin\DoVoid`
+      `Common\Logger` *-- `Zc2Pp\ConfirmPayPalPaymentChoiceRequest`
       `Common\Helpers` o-- `Api\PayPalRestfulApi`
       `Token\TokenCache` *-- `Api\PayPalRestfulApi`
       `Common\Logger` *-- `Token\TokenCache`
@@ -9,7 +12,6 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
       `Common\ErrorInfo` <|-- `Api\PayPalRestfulApi`
       `Api\Data\CountryCodes` o-- `Zc2Pp\Address`
       `Common\Logger` *-- `Zc2Pp\Amount`
-      `Common\Logger` *-- `Zc2Pp\ConfirmPayPalPaymentChoiceRequest`
       `Common\ErrorInfo` <|-- `Zc2Pp\CreatePayPalOrderRequest`
       `Common\Logger` *-- `Zc2Pp\CreatePayPalOrderRequest`
       `Zc2Pp\Amount` *-- `Zc2Pp\CreatePayPalOrderRequest`
@@ -37,8 +39,15 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
       `Zc2Pp\Amount` *-- `Admin\DoRefund`
       `Admin\GetPayPalOrderTransactions` *-- `Admin\DoRefund`
       `Common\Helpers` o-- `Admin\DoVoid`
-      `Api\PayPalRestfulApi` o-- `Admin\DoVoid`
-      `Admin\GetPayPalOrderTransactions` *-- `Admin\DoVoid`
+
+      class `Admin\DoAuthorize` {
+      }
+      class `Admin\DoCapture` {
+      }
+      class `Admin\DoRefund` {
+      }
+      class `Admin\DoVoid` {
+      }
       class `Api\PayPalRestfulApi` {
           #Logger log
           #TokenCache tokenCache
@@ -73,6 +82,10 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #issueRequest(): bool|array
           #handleCurlError(): void
           #handleResponse(): bool|array
+      }
+      class `Zc2Pp\ConfirmPayPalPaymentChoiceRequest` {
+          #array request
+          +get(): array
       }
       class `Api\Data\CountryCodes` {
           #array countryCodes$
@@ -125,10 +138,6 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           +getValueFromFloat(): string
           +getValueFromString(): string
           +setValue(): array
-      }
-      class `Zc2Pp\ConfirmPayPalPaymentChoiceRequest` {
-          #array request
-          +get(): array
       }
       class `Zc2Pp\CreatePayPalOrderRequest` {
           #Logger log
@@ -223,12 +232,5 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #string adminNotifications
           +get(): string
       }
-      class `Admin\DoAuthorize` {
-      }
-      class `Admin\DoCapture` {
-      }
-      class `Admin\DoRefund` {
-      }
-      class `Admin\DoVoid` {
-      }
+
 ```
