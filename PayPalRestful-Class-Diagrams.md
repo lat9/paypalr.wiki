@@ -3,7 +3,7 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
 ```mermaid
  classDiagram
       `Common\Helpers` o-- `Api\PayPalRestfulApi`
-      `Token\TokenCache` o-- `Api\PayPalRestfulApi`
+      `Token\TokenCache` *-- `Api\PayPalRestfulApi`
       `Common\Logger` *-- `Token\TokenCache`
       `Common\Logger` *-- `Api\PayPalRestfulApi`
       `Common\ErrorInfo` <|-- `Api\PayPalRestfulApi`
