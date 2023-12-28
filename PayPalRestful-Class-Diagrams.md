@@ -19,6 +19,8 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
       `Common\Logger` *-- `Admin\GetPayPalOrderTransactions`
       `Common\Helpers` o-- `Admin\GetPayPalOrderTransactions`
       `Api\PayPalRestfulApi` o-- `Admin\GetPayPalOrderTransactions`
+      `Common\Helpers` o-- `Admin\Formatters\MainDisplay`
+      `Zc2Pp\Amount` *-- `Admin\Formatters\MainDisplay`
       class `Api\PayPalRestfulApi` {
           #Logger log
           #TokenCache tokenCache
@@ -165,5 +167,37 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           +updateParentTxnDateAndStatus(): void
           #getPaymentInfo(): array
           +updateMainTransaction(): void
+      }
+      class `Admin\Formatters\MainDisplay` {
+          #string mainDisplay
+          #array settledFunds
+          #string modals
+          #Amount amount
+          #string currencyCode
+          #array paypalDbTxns
+          #bool jQueryLoadRequired
+          #array txnTableFields$
+          #array paymentTableFields$
+          +get(): string
+          #buildTxnTable(): string
+          #buildPaymentsTable(): string
+          #buildTableHeader(): string
+          #buildTxnTableData(): string
+          #createActionButton(): string
+          #createDetailsModal(): string
+          #createAuthButtonsAndModals(): array
+          #createReauthModal(): string
+          #createCaptureModal(): string
+          #createCaptureButtonsAndModals(): array
+          #createRefundModal(): string
+          #createRefundButtonsAndModals(): array
+          #createStaticFormGroup(): string
+          #createModalInput(): string
+          #createModalTextArea(): string
+          #createModalCheckbox(): string
+          #createModalButtons(): string
+          #createModal(): string
+          #buildPaymentTableData(): string
+          #loadJQuery(): string
       }
 ```
