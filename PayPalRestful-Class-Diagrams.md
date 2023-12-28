@@ -21,6 +21,9 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
       `Api\PayPalRestfulApi` o-- `Admin\GetPayPalOrderTransactions`
       `Common\Helpers` o-- `Admin\Formatters\MainDisplay`
       `Zc2Pp\Amount` *-- `Admin\Formatters\MainDisplay`
+      `Api\PayPalRestfulApi` o-- `Admin\AdminMain`
+      `Admin\GetPayPalOrderTransactions` *-- `Admin\AdminMain`
+      `Admin\Formatters\MainDisplay` *-- `Admin\AdminMain`
       class `Api\PayPalRestfulApi` {
           #Logger log
           #TokenCache tokenCache
@@ -146,7 +149,7 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #string moduleName
           #string moduleVersion
           #int oID
-          #PayPalRestful ppr
+          #PayPalRestfulApi ppr
           #array databaseTxns
           #Messages messages
           #string paymentType
@@ -199,5 +202,10 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #createModal(): string
           #buildPaymentTableData(): string
           #loadJQuery(): string
+      }
+      class `Admin\AdminMain` {
+          #PayPalRestFulApi ppr
+          #string adminNotifications
+          +get(): string
       }
 ```
