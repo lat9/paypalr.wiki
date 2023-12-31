@@ -67,7 +67,8 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           +confirmPaymentSource(): bool|array
           +captureOrder(): bool|array
           +authorizeOrder(): bool|array
-          +capturePayment(): bool|array
+          +capturePaymentRemaining(): bool|array
+          +capturePaymentAmount(): bool|array
           +reauthorizePayment(): bool|array
           +voidPayment(): bool|array
           +refundCaptureFull(): bool|array
