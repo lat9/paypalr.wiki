@@ -218,7 +218,6 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #createCaptureModal(): string
           #createCaptureButtonsAndModals(): array
           #createRefundModal(): string
-          #createRefundButtonsAndModals(): array
           #createStaticFormGroup(): string
           #createModalInput(): string
           #createModalTextArea(): string
