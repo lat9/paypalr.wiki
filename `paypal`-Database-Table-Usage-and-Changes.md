@@ -1,6 +1,4 @@
-### `paypal` Table Usage and Changes
-
-
+## `paypal` Table Usage and Changes
 
 | Field Name                     | Usage                                                        |
 | ------------------------------ | ------------------------------------------------------------ |
@@ -48,7 +46,7 @@
 | last_modified                  | The `update_time` returned by PayPal for the transaction.    |
 | date_added                     | The `create_time` returned by PayPal for the transaction.    |
 | expiration_time                | The `expiration_time` for authorized orders. <small>Added by this payment module</small> |
-| memo                           |                                                              |
+| memo                           | Contains a JSON-encoded array of additional information relative to the order; only "interesting" for the 'CREATE' `txn_type`. See below for additional information. |
 
 <sup>1</sup> Set only on the primary order record, with a `txn_code` of `CREATE`.
 
@@ -58,7 +56,17 @@
 
 <sup>4</sup> Set only when the associated transaction is a captured payment or a refund.
 
-#### PayPal Invoice Format
+### 'memo' Field Contents
+
+The `paypal::memo` database field contains additional information (JSON-encoded) relative to a PayPal order's initial creation. When decoded, the field is an associative array containing the following elements which are displayed by the transaction's `Details` modal when viewing in the admin.
+
+| Array 'Key' | Description |
+| ---- | ---- |
+| amount_mismatch | If not an empty array, implies that the amount-breakdown calculated resulted in a total value other than the Zen Cart's calculated amount.  The amount-breakdown is, thus, not included in the order registered at PayPal. |
+| cc_info | Included only for _**initially-captured** credit-card_ payments, containing the credit-card information reported back from PayPal. |
+| seller_protection | The `status` key of this array identifies what protection PayPal offers the seller for the payment. |
+
+## PayPal Invoice Format
 
 The `invoice` sent to PayPal and recorded in the `paypal` table is of the form
 
