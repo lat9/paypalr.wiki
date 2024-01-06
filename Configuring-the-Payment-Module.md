@@ -1,0 +1,26 @@
+Once you've copied all the payment-module's files to your site's file-system, log into your admin and navigate to _**Modules :: Payment**_ to install the PayPal Checkout (RESTful) module.  The module provides the following configuration settings:
+
+| Name | Description |
+| ---- | ---- |
+| Enable this Payment module? | Choose `True` to enable the module fully (both storefront and admin), `False` to disable the module fully (the default) or `Admin Only` to enable the module _only _during admin processing.  The `Admin Only` setting enables you to disable the module on the storefront but still process captures and refunds in the admin. |
+| Sort order of display | Indicate the numeric sort-order in which the module should be displayed. |
+| Payment Zone | If a zone is selected, the payment-module is enabled on the storefront for only that zone. |
+| Environment | Choose whether the payment-module is operating in the 'live' (default) or 'sandbox' PayPal environment. |
+| Client ID (live) | The Client ID from your PayPal API Signature settings under *API Access* for your **live** site. Required if using the **live ** environment. |
+| Client Secret (live) | The Client Secret from your PayPal API Signature settings under *API Access* for your **live** site. Required if using the **live** environment. |
+| Client ID (sandbox) | The Client ID from your PayPal API Signature settings under *API Access* for your sandbox site. Required if using the **sandbox** environment. |
+| Client Secret (sandbox) | The Client Secret from your PayPal API Signature settings under *API Access* for your **sandbox** site. Required if using the **sandbox** environment. |
+| Completed Order Status | Set the status of orders successfully paid with this payment module to this value. |
+| Set Unpaid Order Status | Set the status of unpaid orders made with this payment module to this value. |
+| Set Refunded Order Status | Set the status of fully-refunded orders made with this payment module to this value. |
+| Set Voided Order Status | Set the status of voided orders made with this payment module to this value. |
+| Set Held Order Status | Set the status of orders that are held for review to this value. |
+| Transaction Currency | Choose the currency in which orders' values are sent to PayPal. |
+| Fall-back Currency | If the Transaction Currency is set to _Selected Currency_, what currency should be used as a fall-back when the customer's selected currency is not supported by PayPal? Choose either `USD` or `GBP`. |
+| Store (Brand) Name at PayPal | The name of your store as it should appear on the PayPal login page. If blank, your store name will be used. |
+| Payment Action | How do you want to obtain payment? Choose either `Auth Only` or `Final Sale` (default). |
+| Accept Credit Cards? | Should the payment-module accept credit-card payments? If running live transactions, your storefront **must** be configured to use `https` protocol for the card-payments to be accepted! |
+| List handling-fee Order-Totals | Identify, using a comma-separated list (intervening spaces are OK), any order-total modules &mdash; _other than_ `ot_loworderfee` &mdash; that add a _handling-fee_ element to an order. Leave the setting as an empty string if there are none (the default). |
+| List insurance Order-Totals | Identify, using a comma-separated list (intervening spaces are OK), any order-total modules that add an _insurance_ element to an order. Leave the setting as an empty string if there are none (the default). |
+| List discount Order-Totals | Identify, using a comma-separated list (intervening spaces are OK), any order-total modules — _other than_ `ot_coupon`, `ot_gv` and `ot_group_pricing` — that add a _discount_ element to an order. Leave the setting as an empty string if there are none (the default). |
+| Debug Mode | Would you like to enable debug mode? A complete detailed log of failed transactions will be emailed to the store owner. Choose either `None` (only critical alerts are emailed, the default), `Alerts Only` to email all alerts without logging, `Log File` to log transactions to a file or `Log and Email` to log transactions to a file and email all alerts. |
