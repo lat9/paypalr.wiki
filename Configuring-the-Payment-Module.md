@@ -2,6 +2,7 @@ Once you've copied all the payment-module's files to your site's file-system and
 
 | Name                           | Description                                                  |
 | ------------------------------ | ------------------------------------------------------------ |
+| Module Version | Displays currently-installed version of the payment-module (read-only). |
 | Enable this Payment module?    | Choose `True` to enable the module fully (both storefront and admin), `False` to disable the module fully (the default) or `Retired` to enable the module _only _during admin processing.  Use the _**Retired**_ setting if you are planning to remove this payment module but still have administrative actions to perform against orders placed with this module.. The payment module will _automatically disable itself_ if it finds itself in an unsupported configuration; see [this](#auto-disable-conditions) section for additional information. |
 | Sort order of display          | Indicate the numeric sort-order in which the module should be displayed. |
 | Payment Zone                   | If a zone is selected, the payment-module is enabled on the storefront for only that zone. |
