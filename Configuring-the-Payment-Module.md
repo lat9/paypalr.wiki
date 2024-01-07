@@ -1,4 +1,4 @@
-Once you've copied all the payment-module's files to your site's file-system and [created your PayPal REST credentials](wiki/Creating-PayPal-Credentials), log into your admin and navigate to _**Modules :: Payment**_ to install the PayPal Checkout (RESTful) module.  The module provides the following configuration settings:
+Once you've copied all the payment-module's files to your site's file-system and [created your PayPal REST credentials](../Creating-PayPal-Credentials), log into your admin and navigate to _**Modules :: Payment**_ to install the PayPal Checkout (RESTful) module.  The module provides the following configuration settings:
 
 | Name                           | Description                                                  |
 | ------------------------------ | ------------------------------------------------------------ |
