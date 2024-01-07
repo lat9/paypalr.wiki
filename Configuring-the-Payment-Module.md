@@ -2,7 +2,7 @@ Once you've copied all the payment-module's files to your site's file-system and
 
 | Name                           | Description                                                  |
 | ------------------------------ | ------------------------------------------------------------ |
-| Enable this Payment module?    | Choose `True` to enable the module fully (both storefront and admin), `False` to disable the module fully (the default) or `Admin Only` to enable the module _only _during admin processing.  The `Admin Only` setting enables you to disable the module on the storefront but still process captures and refunds in the admin. |
+| Enable this Payment module?    | Choose `True` to enable the module fully (both storefront and admin), `False` to disable the module fully (the default) or `Admin Only` to enable the module _only _during admin processing.  The `Admin Only` setting enables you to disable the module on the storefront but still process captures and refunds in the admin. The payment module will _automatically disable itself_ if it finds itself in an unsupported configuration; see [this](Auto-Disable-Conditions) section for additional information. |
 | Sort order of display          | Indicate the numeric sort-order in which the module should be displayed. |
 | Payment Zone                   | If a zone is selected, the payment-module is enabled on the storefront for only that zone. |
 | Environment                    | Choose whether the payment-module is operating in the 'live' (default) or 'sandbox' PayPal environment. |
@@ -42,3 +42,7 @@ The PayPal credentials for the *environment* you're using (**live** or **sandbox
 ### Missing Required Observer
 
 If the payment-module's auto-loaded observer (`/includes/classes/observers/auto.paypalrestful.php`) isn't loaded, the payment module cannot create the amount-breakdown required for Level 2/3 data when submitting the order to PayPal.
+
+### Missing Required Notifications
+
+For the payment module to properly calculate the amount-breakdown sent to PayPal, the above observer must be loaded and the required notifications from the `order_total.php` class (introduced in Zen Cart 2.0.0) must be present.  If the observer hasn't received those required notifications, the payment module is automatically disabled.
