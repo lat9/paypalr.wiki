@@ -12,7 +12,9 @@ Before the PayPal Restful payment-module can be used, you need to create credent
 
 ![image](https://github.com/lat9/paypalr/assets/2685585/58c86760-c79c-4fd7-9278-65a78bad6344)
 
-4. You'll see a screen similar to the following with the credentials you'll need to enable the PayPal RESTful payment module.  Make sure that you have toggled that switch to view your _**Live**_ credentials!  The **API Key** displayed is entered as the payment-module's _**Client ID**_ and the **Secret** is entered as the _**Client Secret**_ for the PayPal environment selected.
+4. You'll see a screen similar to the following with the credentials you'll need to enable the PayPal RESTful payment module.  Make sure that you have toggled that switch to view your _**Live**_ credentials!  The **API Key** displayed is entered as the payment-module's _**Client ID**_ and the **Secret** is entered as the _**Client Secret**_ for the PayPal environment you've selected.
+
+_**Note**_: You don't need to have Sandbox credentials unless you or your site's developer requires the PayPal sandbox for testing!
 
 ![image](https://github.com/lat9/paypalr/assets/2685585/64977847-5bf4-4141-a1b3-db7f38a91f1b)
 
