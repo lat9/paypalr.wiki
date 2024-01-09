@@ -139,21 +139,31 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
 ## Admin Class Diagram
 ```mermaid
  classDiagram
-      `Common\Helpers` o-- `Api\PayPalRestfulApi`
-      `Token\TokenCache` *-- `Api\PayPalRestfulApi`
-      `Common\Logger` *-- `Token\TokenCache`
-      `Common\Logger` *-- `Api\PayPalRestfulApi`
+
       `Common\ErrorInfo` <|-- `Api\PayPalRestfulApi`
-      `Common\Logger` *-- `Zc2Pp\Amount`
-      `Admin\Formatters\Messages` *-- `Admin\GetPayPalOrderTransactions`
+      `Token\TokenCache` *-- `Api\PayPalRestfulApi`
+
+
+
+ 
+ 
       `Common\Logger` *-- `Admin\GetPayPalOrderTransactions`
       `Common\Helpers` o-- `Admin\GetPayPalOrderTransactions`
       `Api\PayPalRestfulApi` o-- `Admin\GetPayPalOrderTransactions`
+      `Admin\Formatters\Messages` *-- `Admin\GetPayPalOrderTransactions`
       `Common\Helpers` o-- `Admin\Formatters\MainDisplay`
       `Zc2Pp\Amount` *-- `Admin\Formatters\MainDisplay`
       `Api\PayPalRestfulApi` o-- `Admin\AdminMain`
       `Admin\GetPayPalOrderTransactions` *-- `Admin\AdminMain`
       `Admin\Formatters\MainDisplay` *-- `Admin\AdminMain`
+
+
+
+
+      `Common\Logger` *-- `Token\TokenCache`
+      `Common\Logger` *-- `Api\PayPalRestfulApi`
+      `Common\Helpers` o-- `Api\PayPalRestfulApi`
+      `Common\Logger` *-- `Zc2Pp\Amount`
       `Common\Helpers` o-- `Admin\DoAuthorize`
       `Api\PayPalRestfulApi` o-- `Admin\DoAuthorize`
       `Zc2Pp\Amount` *-- `Admin\DoAuthorize`
@@ -170,14 +180,15 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
       `Api\PayPalRestfulApi` o-- `Admin\DoVoid`
       `Admin\GetPayPalOrderTransactions` *-- `Admin\DoVoid`
 
-      class `Admin\DoAuthorize` {
-      }
-      class `Admin\DoCapture` {
-      }
-      class `Admin\DoRefund` {
-      }
-      class `Admin\DoVoid` {
-      }
+      class `Common\ErrorInfo` {
+          #array errorInfo
+          +getErrorInfo(): array
+          +copyErrorInfo(): void
+          #setErrorInfo(): void
+          #resetErrorInfo(): void
+       }
+
+
       class `Api\PayPalRestfulApi` {
           #Logger log
           #TokenCache tokenCache
@@ -220,13 +231,7 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           +getDaysTo(): string$
           +getDaysFrom(): string$
       }
-      class `Common\ErrorInfo` {
-          #array errorInfo
-          +getErrorInfo(): array
-          +copyErrorInfo(): void
-          #setErrorInfo(): void
-          #resetErrorInfo(): void
-       }
+
       class `Common\Logger` {
           #bool debug$
           #string debugLogFile$
@@ -289,6 +294,11 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #getPaymentInfo(): array
           +updateMainTransaction(): void
       }
+      class `Admin\AdminMain` {
+          #PayPalRestFulApi ppr
+          #string adminNotifications
+          +get(): string
+      }
       class `Admin\Formatters\MainDisplay` {
           #string mainDisplay
           #array settledFunds
@@ -320,10 +330,13 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #buildPaymentTableData(): string
           #loadJQuery(): string
       }
-      class `Admin\AdminMain` {
-          #PayPalRestFulApi ppr
-          #string adminNotifications
-          +get(): string
-      }
 
+      class `Admin\DoAuthorize` {
+      }
+      class `Admin\DoCapture` {
+      }
+      class `Admin\DoRefund` {
+      }
+      class `Admin\DoVoid` {
+      }
 ```
