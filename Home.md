@@ -1,11 +1,21 @@
-Welcome to the Wiki for the PayPal Restful payment module for Zen Cart 1.5.8a and later.
+Welcome to the Wiki for the PayPal Restful payment module (`paypalr`) for Zen Cart 1.5.8a and later.
 
-See the side-panel for additional articles.
+This page provides a bit more organized view of the various wiki articles.
 
 **Getting Started**
   - [Creating PayPal Credentials](../Creating-PayPal-Credentials)
   - [Configuring the Payment Module](../Configuring-the-Payment-Module)
   - [Customizing the PayPal Checkout Selection](../Customizing-the-PayPal-Checkout-Selection)
+
+**Screen Captures and Details**
+  - [Storefront](../Storefront-Interactions-With-PayPal)
+
+**Debugging**
+  - [Alert and Logging Information](../Email-Alerts-and-Logs)
+
+**Implementation Details**
+  - [Database Schema Usage and Changes](../`paypal`-Database-Table-Usage-and-Changes)
+  - [Class Diagrams](../PayPalRestful-Class-Diagrams)
 
 **Various PayPal documentation links:**
 - Get started with PayPal REST APIs: https://developer.paypal.com/api/rest/
