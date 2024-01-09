@@ -9,6 +9,7 @@ This page provides a bit more organized view of the various wiki articles.
 
 **Screen Captures and Details**
   - [Storefront](../Storefront-Interactions-With-PayPal)
+  - [Admin](../Admin-Handling)
 
 **Debugging**
   - [Alert and Logging Information](../Email-Alerts-and-Logs)
