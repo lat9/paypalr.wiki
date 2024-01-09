@@ -49,7 +49,7 @@ To enable your customers to pay with credit cards, you'll need first to enable t
 PayPal's credit-card processing accepts these credit cards; the images used by the `paypalr` payment-module are located in the `/includes/modules/payment/paypal/PayPalRestful/images` directory.
 | Credit Card | Image Name | Image |
 | ---- | ---- | ---- |
-| American Express | americanexpress.png | ![american_express](https://github.com/lat9/paypalr/assets/2685585/01d49734-811b-42f0-a573-e460a6c36f82) |
+| American Express | american_express.png | ![american_express](https://github.com/lat9/paypalr/assets/2685585/01d49734-811b-42f0-a573-e460a6c36f82) |
 | Discover | discover.png | ![discover](https://github.com/lat9/paypalr/assets/2685585/e2e07c3f-2037-48bc-bc91-7e1775fbaf97) |
 | JCB | jcb.png | ![jcb](https://github.com/lat9/paypalr/assets/2685585/53892154-10d0-446f-9f97-ac098bacf9f5) |
 | Maestro | maestro.png | ![maestro](https://github.com/lat9/paypalr/assets/2685585/bc524395-56ea-44c8-90bc-59eb725d0914) |
