@@ -3,20 +3,20 @@ Welcome to the Wiki for the PayPal Restful payment module (`paypalr`) for Zen Ca
 This page provides a bit more organized view of the various wiki articles.
 
 **Getting Started**
-  - [Creating PayPal Credentials](../Creating-PayPal-Credentials)
-  - [Configuring the Payment Module](../Configuring-the-Payment-Module)
-  - [Customizing the PayPal Checkout Selection](../Customizing-the-PayPal-Checkout-Selection)
+  - [Creating PayPal Credentials](Creating-PayPal-Credentials)
+  - [Configuring the Payment Module](Configuring-the-Payment-Module)
+  - [Customizing the PayPal Checkout Selection](Customizing-the-PayPal-Checkout-Selection)
 
 **Screen Captures and Details**
-  - [Storefront](../Storefront-Interactions-With-PayPal)
-  - [Admin](../Admin-Handling)
+  - [Storefront](Storefront-Interactions-With-PayPal)
+  - [Admin](Admin-Handling)
 
 **Debugging**
-  - [Alert and Logging Information](../Email-Alerts-and-Logs)
+  - [Alert and Logging Information](Email-Alerts-and-Logs)
 
 **Implementation Details**
-  - [Database Schema Usage and Changes](../`paypal`-Database-Table-Usage-and-Changes)
-  - [Class Diagrams](../PayPalRestful-Class-Diagrams)
+  - [Database Schema Usage and Changes](`paypal`-Database-Table-Usage-and-Changes)
+  - [Class Diagrams](PayPalRestful-Class-Diagrams)
 
 **Various PayPal documentation links:**
 - Get started with PayPal REST APIs: https://developer.paypal.com/api/rest/
