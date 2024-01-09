@@ -6,3 +6,23 @@ If you chose `Auth Only`, the payment has been _authorized_ but you do not yet h
 When you choose `Final Sale`, the payment has been _captured_ and those funds are in your PayPal account.  The information displayed for the order looks similar to:
 ![image](https://github.com/lat9/paypalr/assets/2685585/60b02c8e-d6fa-4ae3-9121-afa6b0f23c8d)
 
+## View Transaction Details
+Click the `Details` button associated with the order's primary transaction to view some additional details regarding the information sent to and returned from PayPal.  A modal pop-up is displayed:
+
+![image](https://github.com/lat9/paypalr/assets/2685585/47a84b27-1590-4ec7-8311-27aa8ec20b0a)
+
+## Re-Authorize a Transaction
+When an order's payment is initially _authorized_, you might want to re-authorize that transaction.  A couple of scenarios come to mind:
+1. You are about to capture the funds for the transaction and want to ensure that the customer's funds are still available.
+2. You don't know the actual shipping cost for the order when the order is placed.  You can re-authorize the transaction for up to 115% of the order's original value (not to exceed $75 USD).  This increased authorization is allowed _one time_ during the transaction's 30-day settlement period.
+
+Regardless the reason that you want to re-authorize the transaction, PayPal imposes an `honor period` of three days between authorizations.  If you attempt to re-authorize a transaction during this `honor period`, the associated modal pop-up will let you know and prohibit the PayPal action:
+
+![image](https://github.com/lat9/paypalr/assets/2685585/67d768c3-b823-4de4-8b02-3c1e424f03d1)
+
+Otherwise, the pop-up's initial display contains an input field where you can enter the amount to re-authorize.  Click the `Re-Authorize` button to cause the `Confirm` button to show, then click the `Confirm` button to confirm the action.  You can press the `Close` button at any time to cancel the operation.
+
+| Initial Display | After Clicking Re-Authorize |
+| ---- | ---- |
+| ![image](https://github.com/lat9/paypalr/assets/2685585/f8ffa0da-35c0-4cab-91b1-d27da852439a) | ![image](https://github.com/lat9/paypalr/assets/2685585/e17d5a1d-b8bc-4a73-9ef6-f8c768e49268) |
+
