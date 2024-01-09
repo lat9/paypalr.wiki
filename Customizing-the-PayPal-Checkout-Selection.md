@@ -37,10 +37,10 @@ Unless you want to customize some of the other language constants, that's all yo
 
 | 'MODULE_PAYMENT_PAYPALR_BUTTON_COLOR' Value | Button |
 | ------------------------------------------- | ------ |
-| YELLOW (the default)                        |  ![image](https://github.com/lat9/paypalr/assets/2685585/64f93c1d-887c-4566-9be9-0b3a5f6bb46f) |
-| WHITE                                       |  ![image](https://github.com/lat9/paypalr/assets/2685585/5f10b8f7-fdff-488c-be7d-db71efa4e5ea) |
-| GREY                                        |  ![image](https://github.com/lat9/paypalr/assets/2685585/be518f4a-16d0-4f1f-b481-fa61e5d6bb0d) |
-| BLUE                                        |  ![image](https://github.com/lat9/paypalr/assets/2685585/2301bdcf-9e17-4ce5-a85a-b2446b9761db) |
+| YELLOW (the default)                        |  ![image](https://www.paypalobjects.com/digitalassets/c/website/marketing/apac/C2/logos-buttons/optimize/44_Yellow_PayPal_Pill_Button.png) |
+| WHITE                                       |  ![image](https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-150px.png) |
+| GREY                                        |  ![image](https://www.paypalobjects.com/digitalassets/c/website/marketing/apac/C2/logos-buttons/optimize/44_Grey_PayPal_Pill_Button.png) |
+| BLUE                                        |  ![image](https://www.paypalobjects.com/digitalassets/c/website/marketing/apac/C2/logos-buttons/optimize/44_Blue_PayPal_Pill_Button.png) |
 
 ## Enabling Credit Card Payments
 
