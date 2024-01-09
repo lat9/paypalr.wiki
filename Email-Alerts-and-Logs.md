@@ -20,7 +20,10 @@ The payment-module sends alert-emails to the email address defined in ***Configu
 | Unknown Denial Reason                | PayPal's response indicates that a credit-card payment was denied, but doesn't supply a recognized reason for the denial. |
 | Order Requires Attention             | PayPal's response to an order's creation indicates that the order is being held for review. |
 
-## Log File Naming
+## Logging
+If configured (see above) to create debug-logs tracing its interactions with PayPal, the payment module creates log files as described below.
+
+### Log File Naming
 
 When the payment-module's trace logs are enabled, the module creates `.log` files in the site's `/logs` sub-directory containing information useful in debugging the module's behavior.  Different file names are used for admin vs. storefront logging.
 
@@ -35,3 +38,9 @@ In the admin, the log files are named like `paypalr-adm-a{aid}-o{oID}-yyyymmdd.l
 - {aid} is the `admin_id` of the admin active during the activity.
 - {oID} is the `orders_id` of the order being processed during the activity.
 - `yyyymmdd` is the year/month/day of the activity.
+
+### What's Not Logged
+To maintain site security, the payment module's logging **never** includes:
+1. A record of either the site's `Client ID` or `Client Secret` credentials.
+2. A full copy of a customer's credit card number.  Only the first and last four (4) digits of a card number is recorded, e.g. `3766XXXXXXX6961`.
+3. The customer's entered CVV value.
