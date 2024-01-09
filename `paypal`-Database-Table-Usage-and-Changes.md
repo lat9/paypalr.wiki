@@ -63,7 +63,7 @@ The `paypal::memo` database field contains additional information (JSON-encoded)
 | Array 'Key' | Description |
 | ---- | ---- |
 | amount_mismatch | If not an empty array, implies that the amount-breakdown calculated resulted in a total value other than the Zen Cart's calculated amount.  The amount-breakdown is, thus, not included in the order registered at PayPal. |
-| cc_info | Included only for _**initially-captured** credit-card_ payments, containing the credit-card information reported back from PayPal. |
+| cc_info | Included only for _**initially-captured or authorized** credit card_ payments, containing the credit-card information reported back from PayPal. |
 | seller_protection | The `status` key of this array identifies what protection PayPal offers the seller for the payment. |
 
 ## PayPal Invoice Format
