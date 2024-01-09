@@ -22,7 +22,20 @@ Regardless the reason that you want to re-authorize the transaction, PayPal impo
 
 Otherwise, the pop-up's initial display contains an input field where you can enter the amount to re-authorize.  Click the `Re-Authorize` button to cause the `Confirm` button to show, then click the `Confirm` button to confirm the action.  You can press the `Close` button at any time to cancel the operation.
 
-| Initial Display | After Clicking Re-Authorize |
+| Initial Display | After Clicking `Re-Authorize` |
 | ---- | ---- |
 | ![image](https://github.com/lat9/paypalr/assets/2685585/f8ffa0da-35c0-4cab-91b1-d27da852439a) | ![image](https://github.com/lat9/paypalr/assets/2685585/e17d5a1d-b8bc-4a73-9ef6-f8c768e49268) |
+
+## Void an Authorization
+There are a couple of scenarios in which you might want to void an _authorized_ transaction:
+1. The ordered product is discontinued, so the order cannot be fulfilled.
+2. The customer ordered two products.  One is discontinued, but the customer agrees to receive the other product.  In this case, you have _captured_ the funds required to deliver that product to the customer and want to remove the 'hold' on the remainder of the funds that is currently present on the customer's account.
+
+Note that a _void_ is irreversible; once an authorization is voided, no additional funds can be captured for the transaction!  You do have the capability to _refund_ all or part of any funds previously _captured_.  When you click the `Void` button associated with the order's _authorization_, an initial pop-up is displayed in which you can copy and paste (as confirmation) the authorization's transaction ID and enter any message to the customer.  Click the `Void` button to cause the `Confirm` button to be displayed, then click the `Confirm` button to confirm the action.  You can click the `Close` button at any time to cancel the action.
+
+| Initial Display | After Clicking `Void` |
+| ---- | ---- |
+| ![image](https://github.com/lat9/paypalr/assets/2685585/acdd4a38-b203-4f0d-b861-c184e71362ad) | ![image](https://github.com/lat9/paypalr/assets/2685585/0acdf1f5-d731-4619-a127-8c4e237f3110) |
+
+
 
