@@ -42,6 +42,7 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           +refundCaptureFull(): bool|array
           +refundCapturePartial(): bool|array
           #refundCapture(): bool|array
+          +getRefundStatus(): bool|array
           +validatePayPalCredentials(): bool
           #getOAuth2Token(): string
           #setAuthorizationHeader(): string
@@ -139,14 +140,8 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
 ## Admin Class Diagram
 ```mermaid
  classDiagram
-
       `Common\ErrorInfo` <|-- `Api\PayPalRestfulApi`
       `Token\TokenCache` *-- `Api\PayPalRestfulApi`
-
-
-
- 
- 
       `Common\Logger` *-- `Admin\GetPayPalOrderTransactions`
       `Common\Helpers` o-- `Admin\GetPayPalOrderTransactions`
       `Api\PayPalRestfulApi` o-- `Admin\GetPayPalOrderTransactions`
@@ -156,10 +151,6 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
       `Api\PayPalRestfulApi` o-- `Admin\AdminMain`
       `Admin\GetPayPalOrderTransactions` *-- `Admin\AdminMain`
       `Admin\Formatters\MainDisplay` *-- `Admin\AdminMain`
-
-
-
-
       `Common\Logger` *-- `Token\TokenCache`
       `Common\Logger` *-- `Api\PayPalRestfulApi`
       `Common\Helpers` o-- `Api\PayPalRestfulApi`
@@ -187,8 +178,6 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #setErrorInfo(): void
           #resetErrorInfo(): void
        }
-
-
       class `Api\PayPalRestfulApi` {
           #Logger log
           #TokenCache tokenCache
@@ -215,6 +204,7 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           +refundCaptureFull(): bool|array
           +refundCapturePartial(): bool|array
           #refundCapture(): bool|array
+          +getRefundStatus(): bool|array
           +validatePayPalCredentials(): bool
           #getOAuth2Token(): string
           #setAuthorizationHeader(): string
@@ -277,6 +267,8 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #Messages messages
           #string paymentType
           #array paypalTransactions
+          #bool externalTxnAdded
+          +externalTxnAdded(): bool
           +getDatabaseTxns(): array
           +getInvoiceId(): string
           +syncPayPalTxns(): void
@@ -309,6 +301,8 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           #bool jQueryLoadRequired
           #array txnTableFields$
           #array paymentTableFields$
+          #bool externalTxnAdded
+          +externalTxnAdded(): bool
           +get(): string
           #buildTxnTable(): string
           #buildPaymentsTable(): string
