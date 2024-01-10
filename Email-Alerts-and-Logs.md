@@ -18,7 +18,7 @@ The payment-module sends alert-emails to the email address defined in ***Configu
 | Order Value Mismatch                 | The order's total amount, as calculated by the payment-module, differ from that calculated by the base Zen Cart. The order is submitted to PayPal without the amount breakdown information that's part of the Level 2/3 data. |
 | Lost/Stolen Card Used                | If PayPal's response indicates that a lost, stolen or fraudulent card's use was attempted, an alert-email is ***always*** sent. |
 | Unknown Denial Reason                | PayPal's response indicates that a credit-card payment was denied, but doesn't supply a recognized reason for the denial. |
-| Order Requires Attention             | PayPal's response to an order's creation indicates that the order is being held for review. |
+| Order Requires Attention             | PayPal's response to an order's creation indicates that the order is being held for review or, during admin processing, PayPal transactions were returned by PayPal that hadn't been recorded in the site's database. |
 
 ## Logging
 If configured (see above) to create debug-logs tracing its interactions with PayPal, the payment module creates log files as described below.
