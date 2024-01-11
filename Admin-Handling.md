@@ -44,7 +44,7 @@ If you have already captured the full amount authorized or indicated that a prev
 
 ![image](https://github.com/lat9/paypalr/assets/2685585/4af00aae-e7e0-4bd5-8447-8b3243ff8427)
 
-Otherwise, the pop-up's initial display contains a form containing inputs that allow you to:
+Otherwise, the pop-up's initial display contains a form that allows you to:
 1. Enter the amount to be captured.  The value entered is limited to the **Remaining to Capture** amount!
 2. _Optionally_, indicate that all the remaining funds are to be captured; just tick the associated checkbox.
 3. Enter a note to the customer.  The note will be included in any email sent by PayPal and will be recorded as part of the order's status-history if you confirm the capture.
