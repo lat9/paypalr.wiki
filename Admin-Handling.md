@@ -37,5 +37,22 @@ Note that a _void_ is irreversible; once an authorization is voided, no addition
 | ---- | ---- |
 | ![image](https://github.com/lat9/paypalr/assets/2685585/acdd4a38-b203-4f0d-b861-c184e71362ad) | ![image](https://github.com/lat9/paypalr/assets/2685585/0acdf1f5-d731-4619-a127-8c4e237f3110) |
 
+## Capture an Authorization
+When an order's payment is initially _authorized_, you will _eventually_ want to capture the funds for that transaction!
 
+If you have already captured the full amount authorized or indicated on a previous capture is the final one, the pop-up lets you know that no further captures are available:
+
+![image](https://github.com/lat9/paypalr/assets/2685585/4af00aae-e7e0-4bd5-8447-8b3243ff8427)
+
+Otherwise, the pop-up's initial display contains a form containing inputs that allow you to:
+1. Enter the amount to be captured.  The value entered is limited to the **Remaining to Capture** amount!
+2. _Optionally_, indicate that all the remaining funds are to be captured; just tick the associated checkbox.
+3. Enter a note to the customer.  The note will be included in any email sent by PayPal and will be recorded as part of the order's status-history if you confirm the capture.
+4. _Optionally_, indicate that this is a final capture &mdash; i.e. you will not be performing additional captures for the associated authorization.
+
+Click the `Capture` button to cause the `Confirm` button to show, then click the `Confirm` button to confirm the action.  You can press the `Close` button at any time to cancel the operation.
+
+| Initial Display | After Clicking `Capture` |
+| ---- | ---- |
+| ![image](https://github.com/lat9/paypalr/assets/2685585/a45aef90-0da3-4167-b356-7b73aaeef0cc) | ![image](https://github.com/lat9/paypalr/assets/2685585/5afbfdb0-caac-44e8-8e4f-93e481401300) |
 
