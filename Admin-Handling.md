@@ -38,7 +38,7 @@ Note that a _void_ is irreversible; once an authorization is voided, no addition
 | ![image](https://github.com/lat9/paypalr/assets/2685585/acdd4a38-b203-4f0d-b861-c184e71362ad) | ![image](https://github.com/lat9/paypalr/assets/2685585/0acdf1f5-d731-4619-a127-8c4e237f3110) |
 
 ## Capture an Authorization
-When an order's payment is initially _authorized_, you will _eventually_ want to capture the funds for that transaction!
+When an order's payment is initially _authorized_, you will _eventually_ want to capture the funds for that transaction! You can perform _multiple_ captures on an authorized transaction, up to the amount currently authorized.
 
 If you have already captured the full amount authorized or indicated on a previous capture is the final one, the pop-up lets you know that no further captures are available:
 
