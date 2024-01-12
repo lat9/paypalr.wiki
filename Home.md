@@ -11,7 +11,8 @@ This page provides a bit more organized view of the various wiki articles.
   - [Storefront](Storefront-Interactions-With-PayPal)
   - [Admin](Admin-Handling)
 
-**Debugging**
+**Support and Debugging**
+  - [Frequently Asked Questions](Frequently-Asked-Questions)
   - [Alert and Logging Information](Email-Alerts-and-Logs)
 
 **Implementation Details**
