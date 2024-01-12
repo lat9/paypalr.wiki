@@ -37,7 +37,7 @@ Note that a _void_ is irreversible; once an authorization is voided, no addition
 | ---- | ---- |
 | ![image](https://github.com/lat9/paypalr/assets/2685585/acdd4a38-b203-4f0d-b861-c184e71362ad) | ![image](https://github.com/lat9/paypalr/assets/2685585/0acdf1f5-d731-4619-a127-8c4e237f3110) |
 
-## Capture an Authorization
+## Capture an Authorized Payment
 When an order's payment is initially _authorized_, you will _eventually_ want to capture the funds for that transaction! You can perform _multiple_ captures on an authorized transaction, up to the amount currently authorized.
 
 If you have already captured the full amount authorized or indicated that a previous capture is the final one, the pop-up lets you know that no further captures are available:
@@ -55,4 +55,26 @@ Click the `Capture` button to cause the `Confirm` button to show, then click the
 | Initial Display | After Clicking `Capture` |
 | ---- | ---- |
 | ![image](https://github.com/lat9/paypalr/assets/2685585/a45aef90-0da3-4167-b356-7b73aaeef0cc) | ![image](https://github.com/lat9/paypalr/assets/2685585/5afbfdb0-caac-44e8-8e4f-93e481401300) |
+
+## Refunding Captured Funds
+When all or part of an order's authorized funds have been captured, there are circumstances when a refund is in order.  Funds have been captured if you've configured `paypalr` to perform a **Final Sale** on order completion or if the module's configuration is **Auth Only** and you've captured funds after order placement.  Each individual `capture` is separately refunded; here's an example screenshot of an order that was
+1. Originally authorized for $59.99.
+2. Re-authorized for $68.98 (the maximum amount).
+3. Partially captured $28.98
+4. Remaining captured $40.00 (now the full amount).
+
+Note how each separate capture has its own `Refund`.
+
+![image](https://github.com/lat9/paypalr/assets/2685585/9bf96d7a-133f-4b1c-9891-ab47da275325)
+
+The _Refund_ pop-up's initial display contains a form that allows you to:
+1. Enter the amount to be refunded.  The value entered is limited to the **Remaining to Refund** amount!
+2. _Optionally_, indicate that all the remaining funds are to be refunded; just tick the associated checkbox.
+3. Enter a note to the customer.  The note will be included in any email sent by PayPal and will be recorded as part of the order's status-history if you confirm the refund.
+
+Click the `Refund` button to cause the `Confirm` button to show, then click the `Confirm` button to confirm the action.  You can press the `Close` button at any time to cancel the operation.
+
+| Initial Display | After Clicking `Refund` |
+| ---- | ---- |
+| ![image](https://github.com/lat9/paypalr/assets/2685585/7026b3ff-6c6c-4e16-aabf-7a6a952de8bf) | ![image](https://github.com/lat9/paypalr/assets/2685585/f7a6924c-c908-4af2-ab85-9f511c6d8ac7) |
 
