@@ -4,6 +4,7 @@ This page provides a bit more organized view of the various wiki articles.
 
 **Getting Started**
   - [Creating PayPal Credentials](Creating-PayPal-Credentials)
+  - [Required changes to the `order_total` class](Required-changes-to-`-includes-classes-order_total.php`)
   - [Configuring the Payment Module](Configuring-the-Payment-Module)
   - [Customizing the PayPal Checkout Selection](Customizing-the-PayPal-Checkout-Selection)
 
