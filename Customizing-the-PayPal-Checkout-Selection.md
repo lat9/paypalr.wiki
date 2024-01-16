@@ -2,13 +2,21 @@ You can customize the display of the payment-module's selection fields in a coup
 
 ## Overriding the Selection's CSS
 
-If you want to change the layout (at your own risk) or the coloring of the 'paypal' vs. 'card' active selection, copy `/includes/modules/payment/paypal/PayPalRestful/paypalr.css` to your active template's `/css` directory and make your changes there.  The payment module looks first for that file in the active template directory and loads its default if not found.
+The payment module provides two _default_ CSS files, one that's been validated with the built-in `responsive_classic` template and one validated with the [ZCA Bootstrap Template](https://www.zen-cart.com/downloads.php?do=file&id=2191): `paypalr.css` and `paypalr_bootstrap.css`.  Both of these _default_ CSS files are distributed in the zip-file's `/includes/modules/payment/paypal/PayPalRestful` directory.
 
-The CSS section that controls that active-selection coloring is:
+If you want to change the layout (at your own risk) or the coloring of the 'paypal' vs. 'card' active selection, copy the file from that _default_ directory to your active template's `/css` directory and make your changes there.  The payment module looks first for the appropriate CSS file in the active template directory and loads its default if not found.
+
+The CSS selector that controls the inactive-selection coloring is (note that the padding is slightly different between the two CSS file versions):
+```
+.ppr-button-choice input[type="radio"]+label {
+    border: 2px solid #d3d3d3;
+}
+```
+
+... and the selector that controls the active-selection coloring is:
 ```
 .ppr-button-choice input[type="radio"]:checked+label {
-    padding-bottom: .5rem;
-    border-bottom: 2px solid #ccc;
+    border: 2px solid #696969;
 }
 ```
 
