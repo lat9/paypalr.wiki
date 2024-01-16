@@ -2,8 +2,8 @@ If you are running a Zen Cart version prior to v2.0.0, there are four (4) notifi
 
 - Two (2) in that file's `process` method (lines 68 and 73):
 
-https://github.com/lat9/paypalr/blob/ed5da64247ffc4072a4af025b52c4c97b9d91978/includes/classes/order_total.php#L63-L89
+https://github.com/zencart/zencart/blob/e17076cf5559f94753df51d0743437ed45c83b6d/includes/classes/order_total.php#L63-L92
 
 - Two (2) in that file's `pre_confirmation_check` method (lines 194 and 198):
 
-https://github.com/lat9/paypalr/blob/ed5da64247ffc4072a4af025b52c4c97b9d91978/includes/classes/order_total.php#L189-L208
+https://github.com/zencart/zencart/blob/e17076cf5559f94753df51d0743437ed45c83b6d/includes/classes/order_total.php#L189-L208
