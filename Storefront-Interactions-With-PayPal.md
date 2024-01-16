@@ -3,7 +3,7 @@ After you have configured and enabled the `paypalr` payment module, the module d
 
 | PayPal Selected | Credit Card Selected |
 | ---- | ---- |
-| ![image](https://github.com/lat9/paypalr/assets/2685585/cc854653-bfae-44e6-bbeb-8c417a0ad062) | ![image](https://github.com/lat9/paypalr/assets/2685585/fa173830-7c14-4d5e-ad34-c095b6ecd91b) |
+| ![image](https://github.com/lat9/paypalr/assets/2685585/a684d9ad-e914-44a6-96e9-b32f807b8ed9) | ![image](https://github.com/lat9/paypalr/assets/2685585/9f66e60f-ffb3-421b-8590-93722303a015) |
 
 If the customer chooses to pay via their _**PayPal Wallet**_, the payment module sends the customer to PayPal on the transition from the _payment_ to _confirmation_ phase of the checkout process.  Once the customer confirms their order, the order is recorded at PayPal during the `checkout_process` page's processing.
 
