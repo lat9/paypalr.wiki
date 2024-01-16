@@ -12,7 +12,7 @@ The CSS section that controls that active-selection coloring is:
 }
 ```
 
-## Choose a Different Color "PayPal" Button
+## Choose a Different "PayPal" Button Color
 
 If the default PayPal button's color doesn't work with your template's coloring scheme, no problem.  There are a variety of button colors available from PayPal.  Just create a file named `/includes/languages/english/modules/payment/YOUR_TEMPLATE/lang.paypalr.php` that contains:
 
