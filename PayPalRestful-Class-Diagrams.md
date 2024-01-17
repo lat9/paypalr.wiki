@@ -120,6 +120,7 @@ See https://github.com/mermaidjs/mermaidjs.github.io/blob/master/classDiagram.md
           +get(): array
           +getBreakdownMismatch(): array
           #getItems(): array
+          #isProductPhysical(): bool
           #getOrderAmountAndBreakdown(): array
           #calculateHandling(): float
           #calculateInsurance(): float
