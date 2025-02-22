@@ -22,5 +22,6 @@ This page provides a bit more organized view of the various wiki articles.
 
 **Various PayPal documentation links:**
 - Get started with PayPal REST APIs: https://developer.paypal.com/api/rest/
+- 3D Secure: Orders API: https://developer.paypal.com/docs/checkout/advanced/customize/3d-secure/api/
 
 
