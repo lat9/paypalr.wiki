@@ -16,3 +16,19 @@ Otherwise, the payment module will auto-disable due to its failure to communicat
 "errNum": -2,
 "errMsg": "SSL certificate problem: unable to get local issuer certificate", 
 ```
+## Credit Card Icons Overflow
+If you've enabled more than 3 credit card types, it's likely that the fourth (and subsequent) icons will 'overflow their space':
+
+![image](https://github.com/user-attachments/assets/a2649298-9654-42b5-aaa6-926df12b0138)
+
+You can correct this by increasing the width of the icon-containing `div` to around `14rem` (it defaults to `11rem`) by adding that to either the site's `stylesheet.css` or `site_specific_styles.php`:
+```
+.ppr-button-choice label {
+  width: 14rem!important;
+}
+```
+
+![image](https://github.com/user-attachments/assets/a757fcbd-ebbb-4fa5-94d8-9faf9cba9e35)
+
+
+See [this](https://www.zen-cart.com/showthread.php?229886-PayPal-RESTful-API-Payment-Module&p=1407142) Zen Cart support-thread posting for the report and solution.
