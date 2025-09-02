@@ -7,6 +7,7 @@ This page provides a bit more organized view of the various wiki articles.
   - [Required changes to the `order_total` class](Required-changes-to-`-includes-classes-order_total.php`)
   - [Configuring the Payment Module](Configuring-the-Payment-Module)
   - [Customizing the PayPal Checkout Selection](Customizing-the-PayPal-Checkout-Selection)
+  - [Package Tracking](https://github.com/lat9/paypalr/wiki/Package-Tracking)
 
 **Screen Captures and Details**
   - [Storefront](Storefront-Interactions-With-PayPal)
