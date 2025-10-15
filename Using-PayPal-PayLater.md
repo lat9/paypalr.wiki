@@ -1,0 +1,3 @@
+The _PayLater_ feature was added in v1.3.0 of the payment module.
+
+More information forthcoming ...
