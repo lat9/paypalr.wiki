@@ -33,7 +33,7 @@ Once you've copied all the payment-module's files to your site's file-system and
 
 ## Auto-Disable Conditions
 
-Under certain configuration discrepancies, the payment module is inoperable and will automatically disable itself.  An unconditional alert-email is sent to the store owner's email address to identify the issue.  You'll need to go back to the payment-module's configuration to re-enable if one of these conditions is reported.
+Under certain configuration discrepancies, the payment module is inoperable and will automatically disable itself.  An unconditional alert-email is sent to the store owner's email address to identify the issue, if the issue is detected during storefront operation.  You'll need to go back to the payment-module's configuration to re-enable if one of these conditions is reported.
 
 ### Missing `CURL` PHP Extension
 
@@ -50,3 +50,7 @@ If the payment-module's auto-loaded observer (`/includes/classes/observers/auto.
 ### Missing Required Notifications
 
 For the payment module to properly calculate the amount-breakdown sent to PayPal, the above observer must be loaded and the required notifications from the `order_total.php` class (introduced in Zen Cart 2.0.0) must be present.  If the observer hasn't received those required notifications, the payment module is automatically disabled.
+
+### Missing Root-Directory Files
+
+Starting with v1.3.1 of the payment module, during the admin's _**Modules :: Payment**_ tool's processing, the payment module automatically copies its required root-directory files (`ppr_listener.php` and `ppr_webhook.php`) from its distribution sub-directory (`/includes/modules/payment/paypal/PayPalRestful`). If a file-system permissions error prevents that copying &mdash; so that the files aren't successfully copied &mdash; the payment module is automatically disabled.
