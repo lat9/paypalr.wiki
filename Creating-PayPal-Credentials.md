@@ -1,20 +1,20 @@
 Before the PayPal Restful payment-module can be used, you need to create credentials so that PayPal "knows who you are".  Just follow these _relatively_ simple steps. You must have a PayPal _**business**_ account to continue!
 
-1. Log into your PayPal business account. You'll see a collection of "Quick Access"; click on the one named "Online Checkout".
+1. [Log into your PayPal business account](https://www.paypal.com/mep/merchantapps/businesstools). You _should _see a link on the left side of the screen labelled "Business Tools"; click that. If you don't see that link, contact your PayPal representative.
 
-![image](https://github.com/user-attachments/assets/72bce567-bc04-41d4-8b0a-1c3c316f9a7d)
+![image](https://github.com/user-attachments/assets/54c11c67-8fae-42eb-9660-5a161d56524c)
 
-2. From the next screen, click the "Get Started" button:
+2. From the next screen, find (you might need to scroll down) and click the "Online Checkout" button and then the "Get Started" button on the next page displayed.
 
-![image](https://github.com/user-attachments/assets/277dbf14-9993-4aec-88c6-3c22c24bbfbe)
+![image](https://github.com/user-attachments/assets/34bf6784-0be7-4152-be16-328e06e04d5c)
 
 3. You might be asked to provide a phone number and email address that customers can use to contact you.  Once you've supplied those, you'll see a screen similar to the following.  Click on the "Get Started" button in the block titled "Have a custom-built site?".
 
-![image](https://github.com/lat9/paypalr/assets/2685585/3edeabf8-c7c7-43ff-b097-5c8bcf7afb31)
+![image](https://github.com/user-attachments/assets/afce1fe7-1ec7-4e02-8ab0-514571edd1ca)
 
 4. You'll see a screen similar to the following.  Click the "Expanded Checkout" button.
 
-![image](https://github.com/user-attachments/assets/e81403db-b70a-456b-9c2a-2eadfa096167)
+![image](https://github.com/user-attachments/assets/1e664144-4f29-4338-a27d-9b7c0918b26d")
 
 5. You'll see a couple of 'transitional' screens. Click "Next" on the first and "Agree and Submit" on the next:
 
