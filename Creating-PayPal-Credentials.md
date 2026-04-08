@@ -28,6 +28,7 @@ Before the PayPal Restful payment-module can be used, you need to create credent
 | ---- | ---- |
 | ![image](https://github.com/user-attachments/assets/7afe4976-f1c3-492a-bc6c-2d39d3675af6) | ![image](https://github.com/user-attachments/assets/8161e0a3-cc72-4a3b-ab23-78f60d1853a0) |
 
+**Note**: In some cases, clicking "Setup Checkout" has been seen to loop you back to the screen shown in step 3.  If this is happening to you, open another tab and login to https://developer.paypal.com.  At that point, you should be able to create API credentials.
 
 7. You'll see a screen similar to the following with the credentials you'll need to enable the PayPal RESTful payment module.  Make sure that you have toggled that switch to view your _**Live**_ credentials!  The **API Key** displayed is entered as the payment-module's _**Client ID**_ and the **Secret** is entered as the _**Client Secret**_ for the PayPal environment you've selected.
 
