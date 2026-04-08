@@ -14,7 +14,7 @@ Before the PayPal Restful payment-module can be used, you need to create credent
 
 4. You'll see a screen similar to the following.  Click the "Expanded Checkout" button.
 
-![image](https://github.com/user-attachments/assets/1e664144-4f29-4338-a27d-9b7c0918b26d")
+![image](https://github.com/user-attachments/assets/1e664144-4f29-4338-a27d-9b7c0918b26d)
 
 5. You'll see a couple of 'transitional' screens. Click "Next" on the first and "Agree and Submit" on the next:
 
